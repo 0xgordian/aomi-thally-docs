@@ -1,9 +1,11 @@
+import { getEffectivePageDateVisibility } from '@/lib/cloud-link/page-date-visibility'
 /** Authored API documents share the docs renderer; generated operations use the API shell. */
 
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { ApiLayout } from '@/components/api/api-layout'
 import { OperationPanel } from '@/components/api/operation-panel'
+import { packValue } from '@/lib/openapi/pack-operation'
 import { resolvePlaygroundDisplay } from '@/lib/openapi/playground-display'
 import { getSiteUrl } from '@/lib/site-url'
 import { pageFullTitle } from '@/lib/page-meta'
@@ -137,12 +139,14 @@ async function renderApiReferencePage({ params }: PageProps) {
   const specUrl = node ? getOpenApiSpecUrl(siteUrl, node.operation.specId) : null
   if (node) {
     if (!canReaderSeeUnmarkedContent(reader)) denyDocumentAccess(reader, `/api/${resolved.slug.join('/')}`)
+    const showLastUpdated = await getEffectivePageDateVisibility()
     const pageUrl = `${siteUrl}${node.href}`
     const jsonLd = buildApiOperationJsonLd({
       siteUrl,
       siteName: effectiveSite.name,
       pageUrl,
       title: node.operation.title,
+      pageUpdate: node.pageUpdate,
       description: node.operation.description ?? `${node.operation.method} ${node.operation.path}`,
       specUrl: specUrl ?? undefined,
       method: node.operation.method,
@@ -161,7 +165,7 @@ async function renderApiReferencePage({ params }: PageProps) {
           </p>
         ) : null}
         <JsonLdScript data={jsonLd} />
-        <OperationPanel operation={node.operation} pageActions={{ options: getContextualOptions(), serverName: agentServerName(effectiveSite.name), markdown: apiOperationMarkdown(describeApiOperation(node, siteUrl)) }} showTitle playground={resolvePlaygroundDisplay(undefined, getApiPlaygroundDisplay())} />
+        <OperationPanel operation={packValue(node.operation)} pageActions={{ options: getContextualOptions(), serverName: agentServerName(effectiveSite.name), markdown: apiOperationMarkdown(describeApiOperation(node, siteUrl)) }} showTitle pageUpdate={node.pageUpdate} showLastUpdated={showLastUpdated} playground={resolvePlaygroundDisplay(undefined, getApiPlaygroundDisplay())} />
       </ApiLayout>
     )
   }
