@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "starterVersion": 3,
+  "starterVersion": 4,
   "repository": "thallylabs/starter",
   "defaultBranch": "main",
   "runtime": {
     "repository": "thallylabs/thally",
-    "commitSha": "e307e667880ef5b2bdaf08a594f68a2bb0a9616f",
-    "treeSha": "3c365139aec7c0a755273c8fc77c90818a9b0e6f"
+    "commitSha": "c4e84f60e6ed3b0351282cee8e5a02ae5219ceca",
+    "treeSha": "49a4890fa24f401f4f03178edf5b8289e3cf4ee3"
   },
   "packages": {
-    "@thallylabs/core": "^0.2.18"
+    "@thallylabs/core": "^0.2.20"
   },
   "ownership": {
     "frameworkSyncEligible": [
@@ -43,7 +43,8 @@
       "scripts/lib/**",
       "scripts/check-cloudflare-worker-size.mts",
       "scripts/smoke-cloudflare.mts",
-      "scripts/mint-reader-token.ts"
+      "scripts/mint-reader-token.ts",
+      "src/mdx/grammars/**"
     ],
     "userOwnedNeverOverwrite": [
       "src/content/**",
@@ -72,5 +73,11 @@
       "tsconfig.json",
       "vitest.config.ts"
     ]
+  },
+  "frameworkDependencies": {
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "eslint-config-next": "16.4.6"
   }
 }
